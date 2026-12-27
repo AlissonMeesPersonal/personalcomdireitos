@@ -1,0 +1,1 @@
+import './globals.css';import type {Metadata} from 'next';export const metadata:Metadata={title:'Personal com Direitos | Nossa profissão, nossa voz',description:'Movimento independente nacional de valorização e direitos na Educação Física'};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang='pt-BR'><body>{children}</body></html>}
