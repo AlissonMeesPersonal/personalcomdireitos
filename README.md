@@ -1,35 +1,27 @@
 # PERSONAL COM DIREITOS
+Movimento independente por direitos de profissionais e estudantes de Educação Física.
 
-Movimento nacional **independente** para valorização profissional na Educação Física.
-
-## Rodar localmente
-
+## Desenvolvimento
 ```bash
 npm install
 cp .env.example .env.local
 npm run db:push
 npm run dev
 ```
+Configure DATABASE_URL, APP_URL, EMAIL_FROM e RESEND_API_KEY na Vercel antes de habilitar adesões.
 
-Preencher `DATABASE_URL` com PostgreSQL Neon e configurar `APP_URL`, `RESEND_API_KEY` e `EMAIL_FROM` com domínio validado na Resend. Configure as mesmas variáveis no projeto Vercel. Para produção, gere e revise migrações versionadas em vez de confiar em push automático.
+## Adesão
+1. Usuário lê manifesto, aceita termos obrigatórios e preenche dados sem CPF.
+2. O servidor valida os campos, aceita somente códigos UF, checa duplicidade e envia um link por e-mail.
+3. O link de 24 horas só confirma adesão após clique explícito em CONFIRMAR MINHA ASSINATURA (evita bots verificadores de links).
+4. A confirmação utiliza hash de token e operação transacional única. O contador somente inclui registros confirmados.
+5. Após confirmação, usuário pode compartilhar um convite, copiar link ou imprimir comprovante.
 
-## Funcionalidades implementadas nesta primeira etapa
+## Estado de implantação
+- Banco Neon criado na região São Paulo e DATABASE_URL configurada na Vercel.
+- Páginas principais, adesão, confirmação, contador e compartilhamento implementados.
+- Ainda é obrigatório configurar Resend (EMAIL_FROM e RESEND_API_KEY) com domínio validado.
+- Antes de divulgação nacional: revisão jurídica, política LGPD completa, identificação e contato do controlador, regras de retenção e retirada de adesão; proteção de tráfego e testes end-to-end.
+- Recursos planejados: admin completo, dossiê PDF, mapa estadual, indicações consolidadas e histórico oficial de protocolos.
 
-- Landing page responsiva escura/verde, cinco reivindicações e manifesto integral.
-- Cadastro de profissionais e estudantes com aceites obrigatórios separados.
-- Registro de adesão pendente no PostgreSQL, confirmação por e-mail com token aleatório e hash SHA-256, uso único, validade de 24h.
-- Contador somente de adesões confirmadas e API de agregações por estado e categoria.
-- Compartilhamento por WhatsApp com código de indicação.
-- Páginas preliminares de termos e privacidade.
-
-## Ainda não concluído / impedir lançamento até resolver
-
-- Revisão jurídica das cinco reivindicações e documentos públicos.
-- Política de privacidade completa, contato do controlador, LGPD e exclusão de dados.
-- Proteção antiabuso/rate limiting, CAPTCHA, deduplicação robusta e segurança do compartilhamento.
-- Painel admin com autenticação e auditoria, cadastro de protocolos, respostas oficiais, dossiê PDF.
-- Mapa do Brasil, dashboards históricos e comprovante eletrônico PDF.
-- Rastreio validado de indicações, fluxo para retirar adesão e testes end-to-end.
-- Configurar serviço de e-mail e banco antes de receber adesões reais.
-
-**A adesão não suspende anuidades nem protege automaticamente de cobranças ou sanções.** O projeto não é oficial dos conselhos.
+**Apoiar o movimento não suspende anuidades ou obrigações legais.**
